@@ -4,13 +4,13 @@
 
 ## Instalação
 
-Com GitHub CLI autenticada e acesso a este repositório, instale como skill pessoal no terminal. O comando funciona em PowerShell e em shells que expandem `$HOME`.
+Com o Git instalado, execute o comando abaixo no PowerShell ou em um terminal que expanda `$HOME`. O repositório público permite instalar a skill sem fazer login no GitHub.
 
 ```sh
-gh repo clone MiguelBrito1438/soph-edition-claude-skills "$HOME/.claude/skills/soph-edition-claude-skills"
+git clone https://github.com/MiguelBrito1438/soph-edition-claude-skills.git "$HOME/.claude/skills/soph-edition-claude-skills"
 ```
 
-Se preferir o ZIP, extraia a pasta `soph-edition-claude-skills` em `~/.claude/skills/`. Confira se `SKILL.md` está diretamente dentro dela. Para limitar a um projeto, use `.claude/skills/` na raiz dele. Veja a [documentação do Claude Code](https://code.claude.com/docs/en/skills).
+Se preferir, [baixe o ZIP](https://github.com/MiguelBrito1438/soph-edition-claude-skills/archive/refs/heads/main.zip), extraia a pasta e retire o sufixo `-main` do nome. Mova a pasta para `~/.claude/skills/` e confira se o arquivo ficou em `~/.claude/skills/soph-edition-claude-skills/SKILL.md`. Para limitar a instalação a um projeto, use `.claude/skills/` na raiz dele. Veja a [documentação do Claude Code](https://code.claude.com/docs/en/skills).
 
 Tenha Python 3.10+, FFmpeg e ffprobe 7.1+ no PATH. No ambiente Python escolhido, use `python` ou `python3` conforme o sistema.
 
