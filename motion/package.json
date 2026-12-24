@@ -1,0 +1,12 @@
+{
+  "name": "soph-motion",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "playwright-core": "1.56.1",
+    "three": "0.180.0"
+  }
+}

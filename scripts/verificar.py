@@ -2,6 +2,7 @@
 import importlib.util
 import shutil
 import sys
+from pathlib import Path
 from base import run
 
 ok = sys.version_info >= (3, 10)
@@ -19,4 +20,7 @@ for name in ("numpy", "PIL", "faster_whisper", "demucs"):
     found = bool(importlib.util.find_spec(name))
     print(name, "OK" if found else ("FALTA" if required else "opcional ausente"))
     ok &= found or not required
+engine = Path(__file__).resolve().parents[1]/"motion"/"node_modules"
+for package in ("three", "gsap", "playwright-core"):
+    print(package, "OK" if (engine/package/"package.json").is_file() else "opcional ausente")
 sys.exit(0 if ok else 1)

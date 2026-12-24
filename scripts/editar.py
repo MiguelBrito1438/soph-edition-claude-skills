@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from shutil import copyfile
 from base import ff, fresh, media, read, write
+from movimento import preparar
 
 
 def number(x, lo, hi, label):
@@ -47,7 +48,15 @@ def plan(root, data):
         z0, z1 = [number(v, 1, 4, "zoom") for v in s.get("zoom", [1, 1])]
         x, y = [number(v, 0, 1, "posicao") for v in s.get("posicao", [.5, .5])]
         layer = local(root, s["camada"]) if s.get("camada") else None
-        scenes.append(dict(i=i, pos=total, n=count, start=round(start*fps)/fps, layer=layer,
+        curva = s.get("curva_zoom")
+        if curva is not None:
+            if not isinstance(curva, list) or not 3 <= len(curva) <= 21:
+                raise ValueError("curva_zoom precisa de 3 a 21 escalas igualmente espaçadas.")
+            for valor in curva:
+                number(valor, 1, 4, "curva_zoom")
+            if "zoom" in s:
+                raise ValueError("Escolha zoom ou curva_zoom.")
+        scenes.append(dict(i=i, pos=total, n=count, start=round(start*fps)/fps, layer=layer, curva=curva,
                            z0=z0, z1=z1, x=x, y=y, motivo=s["motivo"]))
         total += count
     if not scenes:
@@ -75,10 +84,15 @@ def build(root, data, info, src, scenes, left, right, dest, storyboard):
         base = idx
         idx += 1
         video = f"[{base}:V:0]setpts=PTS-STARTPTS,fps={rate},tpad=stop_mode=clone:stop=1,trim=end_frame={n}"
-        if s["z0"] != 1 or s["z1"] != 1:
+        if s["curva"] or s["z0"] != 1 or s["z1"] != 1:
             # Progresso global da cena, inclusive quando a prévia começa durante o zoom.
             p = f"((on+{first})/{max(s['n']-1, 1)})"
             z = f"{s['z0']}+({s['z1']-s['z0']})*{p}*{p}*(3-2*{p})"
+            if s["curva"]:
+                vals = s["curva"]
+                z = str(vals[0])+"".join(
+                    f"+({b-a})*clip({p}*{len(vals)-1}-{k},0,1)"
+                    for k, (a, b) in enumerate(zip(vals, vals[1:])))
             video += (f",format=yuv444p,zoompan=z='{z}':x='(iw-iw/zoom)*{s['x']}':"
                       f"y='(ih-ih/zoom)*{s['y']}':d=1:s={w}x{h}:fps={rate}")
         if s["layer"]:
@@ -169,6 +183,9 @@ def main():
     dest = fresh(root/"entrega", a.modo)
     print(dest, flush=True)
     copyfile(a.plano, dest/"plano-usado.json")
+    movimentos = preparar(root, data, scenes, info, dest, a.modo, left, right)
+    if movimentos:
+        write(dest/"movimentos.json", movimentos)
     build(root, data, info, src, scenes, left, right, dest, a.modo == "storyboard")
 
 

@@ -21,6 +21,28 @@ python "$HOME/.claude/skills/soph-edition-claude-skills/scripts/verificar.py"
 
 Para links, instale também `yt-dlp` e disponibilize-o no PATH. Para fala, use `faster-whisper` com modelo local. Demucs e HyperFrames são opcionais para separação e composições avançadas. Veja [ambiente e modelos](references/ambiente.md).
 
+## Movimento 2D, paralaxe e 3D
+
+A Soph 2.0 escolhe o recurso por cena. GSAP controla o tempo. Three.js entra quando o vídeo mostra volume e mudança de perspectiva. O FFmpeg compõe a camada transparente com a gravação. Um vídeo só de cortes não precisa do módulo de movimento.
+
+Para usar o módulo, tenha Node.js 20 ou superior e Chrome, Edge ou Chromium com WebGL 2. Instale as dependências e rode os testes a partir da pasta da skill.
+
+```sh
+cd "$HOME/.claude/skills/soph-edition-claude-skills"
+npm ci --ignore-scripts --prefix motion
+python tests/test_motion.py -v
+```
+
+Para testar com uma câmera 3D original em uma pasta nova, rode os comandos abaixo na mesma pasta. O exemplo usa um fundo sintético e produz um MP4 de quatro segundos sem áudio.
+
+```sh
+python examples/camera.py "$HOME/soph-demo"
+python scripts/editar.py "$HOME/soph-demo/plano.json" final
+python scripts/conferir.py "$HOME/soph-demo/entrega/final-v1/video.mp4"
+```
+
+Consulte o [guia de direção de movimento](references/movimento.md) para ver como medir a referência e configurar as cenas. A [revisão visual](references/revisao.md) exige justificativa para efeitos. O motor compara posição e tamanho da camada nas amostras, tenta um ajuste limitado e bloqueia o render final quando a diferença ainda é grande. A avaliação de ritmo, composição e naturalidade continua dependendo de revisão visual.
+
 ## Comece no Claude Code
 
 Abra o Claude Code na pasta do seu projeto. Escolha **uma** das entradas abaixo. Troque o exemplo pelo arquivo ou link que você tem autorização para usar.

@@ -1,7 +1,7 @@
 ---
 name: soph-edition-claude-skills
 description: >-
-  Aprende a linguagem de edição de um único vídeo por arquivo ou URL, cria um perfil reutilizável e aplica o estilo a material novo no Claude Code. Use para analisar uma referência de montagem, reproduzir cortes, zooms, grafismos, câmera, cor, legendas e áudio, montar storyboard, revisar prévia, renderizar ou retomar um projeto Soph.
+  Aprende a edição de um vídeo por arquivo ou URL, cria um perfil e aplica o estilo a material novo no Claude Code. Use para estudar uma referência, reproduzir cortes, zooms, motion graphics 2D, paralaxe e cenas 3D com GSAP e Three.js, câmera, cor, legendas e som, montar storyboard, revisar prévia, renderizar ou retomar um projeto Soph.
 ---
 
 # soph edition claude skills
@@ -34,6 +34,8 @@ Se houver modelo local, acrescente `--modelo small` ou a pasta do modelo. Preser
 
 Siga [leitura da referência](references/leitura.md). Abra as pranchas em lotes. Cubra o vídeo inteiro, inclusive encerramento, créditos, insertos curtos e exceções. Inspecione em alta resolução as trocas duvidosas, microanimações e letras. Além dos quatro pilares, avalie cor, textura, ritmo narrativo e ausências. Entregue `E/ESTILO-VISUAL.md` e uma prancha de exemplos comentados. Nunca promova candidatos automaticamente a cortes.
 
+**Movimento por evidência.** Leia [direção de movimento](references/movimento.md) ao detectar grafismos ou deslocamentos. Documente gatilho, repouso, trajetória, curva, sinais de profundidade e caixas temporizadas em uma regra de perfil. Escolha por cena entre plano imóvel, zoom, 2D, paralaxe e 3D. Mantenha elementos estáticos quando a referência assim fizer. Não adicione movimento para exibir uma ferramenta.
+
 ## 3 · Reconstruir o som e consolidar o perfil
 
 Leia [escuta e mixagem](references/som.md). Relacione som, evento visual e palavra. Entregue `E/ESTILO-AUDIO.md`, mesmo que seja para documentar silêncio ou análise parcial. Havendo fala, busque transcrição local temporizada e revise. Não confunda baixa energia com pausa de fala.
@@ -46,9 +48,13 @@ Leia [montagem e execução](references/montagem.md). Analise o bruto com `anali
 
 Use aprovações para sons novos, cortes que mudem sentido, storyboard e prévia quando houver edição assistida. Agrupe escolhas pertinentes e mostre material concreto. Se a pessoa delegou a edição completa, faça revisões internas, registre decisões e siga sem pausas desnecessárias. Confirme custos ou uso externo não autorizado antes de incorrê-los.
 
+Ao preparar um motion, aplique [as restrições visuais](references/revisao.md) e o [contrato do motor](references/movimento.md). Vincule a cena a uma regra do perfil. Use GSAP para tempo, Three.js para sólidos confirmados e FFmpeg para composição. Se o caso exigir tracking ou composição especial, preserve os mesmos critérios no HyperFrames ou no editor disponível. A ausência de suporte local não justifica trocar o estilo silenciosamente.
+
 ## 5 · Provar em movimento
 
 Escolha até 30 s representativos, com a maior dificuldade visual e sonora. Gere prévia, execute `conferir.py` e aplique [revisão obrigatória](references/revisao.md). Corrija a causa no plano ou na camada e repita o mesmo intervalo. Preserve o restante. Em fluxo assistido, aguarde aprovação da prévia antes do render completo.
+
+Para cada motion, leia `comparacao.json`. Com a referência acessível, gere as pranchas privadas com `comparar_motion.py` e examine os pares. Corrija divergências no plano, renderize novamente o intervalo e confira se a alteração melhorou a cena. Nunca aprove só pela caixa geométrica.
 
 ## 6 · Finalizar
 

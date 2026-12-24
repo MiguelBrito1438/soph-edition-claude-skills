@@ -1,5 +1,7 @@
 # Perfil portátil
 
+Se houver movimento gráfico ou 3D, inclua nas regras o campo `movimento` descrito em [direção de movimento](movimento.md). O compilador valida IDs, tempos e caixas e emite versão 2 quando esse campo existe. Perfis anteriores continuam funcionando no fluxo básico. Para usar o novo motor em um perfil antigo, volte às evidências e meça o que falta.
+
 O Claude escreve `anotacoes.json` após inspecionar as imagens e o som. O compilador calcula estatísticas, não inventa decisões. Tempos em segundos decimais, intervalos fechados no início e abertos no fim. Exemplo fictício de 6 s para mostrar o formato, sem valores padrão de estilo:
 
 ```json

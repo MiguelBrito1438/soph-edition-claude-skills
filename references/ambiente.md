@@ -11,6 +11,9 @@ Use Python 3.10 ou superior, FFmpeg e ffprobe 7.1+ no PATH, com libx264 e filtro
 | Demucs | Distinguir voz e fundo em mix complexa | Analise o mix e não atribua LUFS a fontes isoladas |
 | Node e HyperFrames | Grafismos complexos ou projeto existente | Use camadas equivalentes no editor disponível e demonstre o resultado |
 | Pillow e NumPy | Pranchas e medidas | Instale requirements.txt |
+| Node 20+, Chrome/Edge/Chromium e pacotes de motion | Cenas com `motion` no plano | Instale como indicado abaixo ou use composição equivalente |
+
+Para ativar o render local de movimento execute `npm ci --ignore-scripts --prefix "S/motion"` uma vez. O lockfile fixa GSAP, Three.js e Playwright Core. O pacote não instala um navegador. O render abre um processo Chromium sem interface com contexto isolado e intercepta as solicitações da página para servir os módulos locais. Se necessário defina `SOPH_CHROME` com o caminho do executável. Para 3D verifique suporte WebGL 2. Execute `python "S/tests/test_motion.py" -v` para validar a instalação em cenas curtas. Sem motion o fluxo Python e FFmpeg continua disponível. Não instale o motor para uma análise simples.
 
 Verifique as versões dos opcionais que for usar. Se instalar for necessário, use a distribuição oficial e respeite permissões locais. Modelos podem ser grandes. O script de análise usa apenas modelos de fala já baixados. Havendo autorização, prepare o modelo num ambiente compatível antes de executar. Exemplo com faster-whisper instalado:
 

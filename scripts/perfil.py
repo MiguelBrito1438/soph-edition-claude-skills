@@ -5,6 +5,7 @@ import math
 import statistics
 from pathlib import Path
 from base import fresh, read, write
+from movimento import regras
 
 CLASSES = ("rosto", "rosto_peca", "grafico", "tela", "broll", "outro")
 EIXOS = ("cortes", "zoom", "grafismos", "camera", "cor", "texto", "som")
@@ -57,12 +58,15 @@ def compile_profile(study, notes):
         check(times or r["estado"] in ("incerto", "ausente"), "Regra sem evidência.")
     bounds = [0., *shots, d]
     durations = [b-a for a, b in zip(bounds, bounds[1:])]
-    return dict(versao=1, referencia={k: info[k] for k in ("largura", "altura", "fps", "duracao")},
+    profile = dict(versao=1, referencia={k: info[k] for k in ("largura", "altura", "fps", "duracao")},
                 total=summarize(notes["segmentos"], d),
                 primeiro_minuto=summarize(notes["segmentos"], min(d, 60.)),
                 cortes_por_minuto=round(60*len(shots)/d, 3),
                 duracao_planos_s=dict(min=min(durations), mediana=statistics.median(durations),
                                       max=max(durations)), regras=rules)
+    if regras(profile):
+        profile["versao"] = 2
+    return profile
 
 
 def main():

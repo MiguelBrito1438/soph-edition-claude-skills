@@ -25,6 +25,9 @@
 | cenas | Ordem da saída. Cada intervalo de origem [de, ate) é quantizado ao quadro |
 | motivo | Texto curto mostrado no storyboard |
 | zoom | Escala inicial e final entre 1 e 4. Curva suave fixa. Para corte instantâneo use valores iguais na cena seguinte |
+| curva_zoom | Em vez de zoom, 3 a 21 escalas medidas em intervalos uniformes para interpolação por quadro |
+| perfil | Caminho no topo do plano para o perfil com evidências. Necessário quando uma cena tem motion |
+| motion | Objeto ou arquivo JSON da cena. Escolha motion ou camada. Consulte [direção de movimento](movimento.md) |
 | posicao | Fração horizontal e vertical da folga do recorte, de 0 a 1. [0.5,0.5] centraliza |
 | camada | Opcional por cena. PNG transparente, imagem integral ou vídeo já composto do tamanho da saída. Começa junto à cena e usa só a imagem. Use vídeo com alfa para movimento sobre o bruto. Imagem estática fica até o fim da cena |
 | mix | Opcional no topo. Arquivo local de áudio da timeline de saída **completa**, incluindo voz. Substitui todo o áudio do bruto. Sem mix usa o áudio dos trechos originais quando presente |
@@ -33,7 +36,7 @@ Inclua também fala, regra, transição, gráficos, tempo de leitura, arquivo de
 
 ### Composições fora do montador básico
 
-O motor local executa cortes secos, zoom suave, sobreposição e montagem sonora básica em SDR. Converte para FPS constante e H.264 4:2:0. Para VFR irregular, longas sequências de cenas, tracking, rampas, estabilização, máscaras, curva de câmera específica, legendas cinéticas, cor avançada ou transições com sobreposição, construa uma composição própria seguindo o perfil. Prefira projeto já existente. Para HyperFrames, consulte a ajuda da versão instalada, crie o projeto fora da skill e valide a composição antes de renderizar. Use apenas fontes e recursos disponíveis com permissão.
+O montador executa cortes secos, zoom, sobreposição e montagem sonora básica em SDR. O módulo opcional executa motions 2D, paralaxe e 3D. A entrega usa FPS constante e H.264 4:2:0. Para VFR irregular, tracking, estabilização, máscaras complexas, cor avançada ou transições que dependem de planos vizinhos, construa uma composição própria seguindo o perfil. Prefira projeto já existente. Para HyperFrames, consulte a ajuda da versão instalada, crie o projeto fora da skill e valide a composição antes de renderizar. Use apenas fontes e recursos disponíveis com permissão.
 
 - Defina duração e dimensões reais, camadas de fundo, sujeito, inserção, texto e efeitos. Interpole os valores medidos no tempo da cena. Vincule animações à linha do tempo para permitir captura determinística em qualquer quadro. Não dependa de relógio da página.
 - Para demonstração de tela, mantenha clique, resposta visual, foco e tempo de leitura. Para PiP ou rótulos rastreados, teste a trajetória inteira. Para texto confira caixa real incluindo sombra e perspectiva. Em tela integral use o plano novo ou composição original. Não use frames da referência.

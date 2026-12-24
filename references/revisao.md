@@ -28,6 +28,17 @@ Pergunte o que no conteúdo motivou a edição. Se um zoom ocorre em três revel
 | Efeito em toda palavra, grave excessivo, volume bombeando | Escute voz, fundo e mix nos mesmos pontos | Retire duplicatas, sincronize pelo pico real, ajuste a automação e preserve a dinâmica |
 | Polimento excessivo de pele, cor ou voz | Compare o mesmo quadro e frase com o bruto | Reduza tratamento até recuperar textura, ambiente e timbre naturais |
 
+## Restrições de direção para Three.js e GSAP
+
+Estas regras valem também para composições personalizadas. Os bloqueios do motor são uma verificação complementar. Imagine a cena sem o efeito e identifique qual informação seria perdida. Se nada mudar, retire-o.
+
+1. **Não invente uma estética tecnológica.** Sem partículas decorativas, neon, halos de bloom, grades futuristas, vidro flutuante, aberração cromática, glitch ou chuva de dados por padrão. O motor não fornece esses atalhos. Se um deles for comprovadamente parte da linguagem pedida, documente os quadros e reconstrua só o recurso necessário em composição específica.
+2. **Evite o giro de vitrine automático.** Não orbite a câmera, incline cartões ou simule câmera de mão só para dar vida. Separe rotação do objeto, câmera e zoom. Respeite a perspectiva de origem, a continuidade do eixo, a direção da luz e a sensação de peso. Se não há volume comprovado, mantenha a cena plana.
+3. **Preserve materiais reconhecíveis.** Não transforme papel em plástico, metal fosco em espelho ou tudo em vidro. Compare borda, rugosidade, escala e contraste com a gravação. Verifique contato, sombra e reflexos em movimento. Remova brilhos que não respondem à iluminação ou que cobrem letras.
+4. **Dê tempo para ler.** Um foco principal por vez. Não deixe texto oscilando, respirando ou pulando em loop. Evite entradas em cascata, molas e overshoot em série. Cronometre a sustentação a partir do primeiro quadro legível, não desde o início do efeito.
+5. **Verifique a física em sequência.** Inspecione deslizamento no contato, interseção de peças, superfícies piscando, contornos serrilhados, transparência incorreta e reflexo congelado. Compare sem desfoque antes de adicionar rastro ou foco. Não use blur, grão, tremor ou ruído para mascarar defeitos.
+6. **Prove a escolha.** Em `DECISOES.md`, registre tempo de referência, função, técnica escolhida, recurso dispensado e por quê. Em dúvida compare uma versão contida e a mais complexa. Prefira a que reproduz a ação e a atenção do original com menos interferência. Um plano sem animação pode ser a decisão final.
+
 ## Critério de saída
 
 1. Assista ao render em velocidade normal sem pausar. Depois confira sem som, escute sem imagem e revise emendas críticas em sequência de quadros. Se a ferramenta não reproduz, diga exatamente quais inspeções faltam. Não simule escuta.
